@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Hunt - Word Puzzle Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>WORD HUNT</h1>
+        <p>Find hidden words. Challenge your mind.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="game-section">
+
+            <div class="section-heading">
+                <h2>Word Hunt Game</h2>
+                <p>Select neighbouring letters to discover hidden words.</p>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat">
+                    <span>YOUR SCORE</span>
+                    <strong id="playerScore">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>WORDS FOUND</span>
+                    <strong id="playerWordCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>PROGRESS</span>
+                    <strong id="progress">0 / 0</strong>
+                </div>
+            </div>
+
+            <div id="board" class="board"></div>
+
+            <div class="selection-area">
+                <p>SELECTED WORD</p>
+                <h2 id="selectedWord">---</h2>
+            </div>
+
+            <div class="game-buttons">
+                <button type="button" onclick="startGame()" class="btn primary">
+                    Start Game
+                </button>
+
+                <button type="button" onclick="submitWord()" class="btn success">
+                    Submit Word
+                </button>
+
+                <button type="button" onclick="clearSelection()" class="btn secondary">
+                    Clear Selection
+                </button>
+            </div>
+
+            <div id="message" class="message">
+                Generate a board to begin.
+            </div>
+
+            <div id="banner" class="banner"></div>
+
+            <div class="found-section">
+                <h3>Your Found Words</h3>
+                <div id="playerWords">
+                    No words found yet.
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="generator-section">
+
+            <div class="section-heading">
+                <h2>Board Generator</h2>
+                <p>Create a new 4 × 4 word puzzle.</p>
+            </div>
+
+            <div class="control-group">
+                <label for="minimum">Number of hidden words</label>
+
+                <select id="minimum">
+                    <option value="1">1 Word</option>
+                    <option value="2">2 Words</option>
+                    <option value="3" selected>3 Words</option>
+                    <option value="4">4 Words</option>
+                    <option value="5">5 Words</option>
+                </select>
+            </div>
+
+            <button
+                type="button"
+                onclick="generateBoard()"
+                class="btn primary full-width">
+                Generate Board
+            </button>
+
+            <div id="hints" class="hints">
+                Word length hints will appear here.
+            </div>
+
+        </section>
+
+
+        <section class="solver-section">
+
+            <div class="section-heading">
+                <h2>Automatic Solver</h2>
+                <p>Reveal the hidden words in the current puzzle.</p>
+            </div>
+
+            <button
+                type="button"
+                onclick="solveBoard()"
+                class="btn secondary full-width">
+                Find Words
+            </button>
+
+            <div class="solver-results">
+                <div class="solver-stats">
+                    <p id="wordCount">Words found: 0</p>
+                    <p id="score">Total score: 0</p>
+                </div>
+
+                <div id="wordList" class="word-list">
+                    Solver results will appear here.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <p>Word Hunt | Built with Python, FastAPI, HTML, CSS and JavaScript</p>
+    </footer>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
