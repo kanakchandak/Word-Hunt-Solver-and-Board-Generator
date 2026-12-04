@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #7dd3fc;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+header p,
+.description {
+    color: #aab7c8;
+    line-height: 1.6;
+}
+
+.game-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.game-card h2 {
+    color: #7dd3fc;
+    margin-bottom: 8px;
+}
+
+.description {
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 12px;
+    flex: 1;
+}
+
+.stat span,
+.selection-box span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    color: #7dd3fc;
+    font-size: 22px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 65px);
+    gap: 9px;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+.cell {
+    width: 65px;
+    height: 65px;
+    background: #334155;
+    color: white;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.cell:hover {
+    background: #475569;
+}
+
+.cell.selected {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    transform: scale(1.05);
+}
+
+.selection-box {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.selection-box strong {
+    color: #7dd3fc;
+    font-size: 24px;
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #475569;
+}
+
+button.secondary:hover {
+    background: #64748b;
+}
+
+.player-results,
+.results {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: left;
+    margin-top: 18px;
+}
+
+.player-results h3 {
+    margin-bottom: 14px;
+    color: #7dd3fc;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#wordList,
+#playerWords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.word {
+    background: #334155;
+    padding: 8px 11px;
+    border-radius: 7px;
+    color: #7dd3fc;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.settings {
+    margin: 18px 0;
+    color: #cbd5e1;
+}
+
+.settings select {
+    padding: 9px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #334155;
+    color: white;
+}
+
+#message {
+    text-align: center;
+    color: #fbbf24;
+    min-height: 25px;
+    margin: 12px 0;
+}
+
+footer {
+    color: #64748b;
+    text-align: center;
+    font-size: 12px;
+    padding: 15px;
+}
+
+@media (max-width: 450px) {
+    .board {
+        grid-template-columns: repeat(4, 58px);
+        gap: 7px;
+    }
+
+    .cell {
+        width: 58px;
+        height: 58px;
+    }
+
+    .game-card {
+        padding: 18px 12px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .result-stats {
+        flex-direction: column;
+    }
+}
+.hints {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.banner {
+    display: none;
+    background: #14532d;
+    color: #bbf7d0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.banner.show {
+    display: block;
+}
+
+.cell.found-path {
+    background: #16a34a;
+}
